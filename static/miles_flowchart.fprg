@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="MILES System and FIFO Queue Flowchart"/>
+        <attribute name="authors" value="Rex Anthony Borbon Jr."/>
+        <attribute name="about" value="Flowchart for MILES construction air-quality monitoring and linked-list FIFO alert queue"/>
+        <attribute name="saved" value="2026-12-18 10:49:00 AM"/>
+        <attribute name="created" value="2026-12-18 10:49:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="emailVerified" type="Boolean" array="False" size=""/>
+            <declare name="adminApproved" type="Boolean" array="False" size=""/>
+            <declare name="loginSuccess" type="Boolean" array="False" size=""/>
+            <declare name="menuChoice" type="Integer" array="False" size=""/>
+            <declare name="processFrontAlert" type="Boolean" array="False" size=""/>
+            <declare name="queueSize" type="Integer" array="False" size=""/>
+            <assign variable="queueSize" expression="0"/>
+            <output expression="&quot;MILES: Register at /signup and verify email via Gmail.&quot;" newline="True"/>
+            <input variable="emailVerified"/>
+            <do while="!emailVerified || !adminApproved">
+                <output expression="&quot;Enter 1 if email is verified, else 0:&quot;" newline="True"/>
+                <input variable="emailVerified"/>
+                <output expression="&quot;Enter 1 if admin approved account, else 0:&quot;" newline="True"/>
+                <input variable="adminApproved"/>
+                <if expression="!emailVerified || !adminApproved">
+                    <then>
+                        <output expression="&quot;Account pending verification or admin approval.&quot;" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+            </do>
+            <assign variable="loginSuccess" expression="false"/>
+            <while expression="!loginSuccess">
+                <output expression="&quot;Login at /login with Employee ID and Password (1=Success, 0=Retry):&quot;" newline="True"/>
+                <input variable="loginSuccess"/>
+            </while>
+            <output expression="&quot;Welcome to MILES Dashboard (/).&quot;" newline="True"/>
+            <do while="menuChoice != 5">
+                <output expression="&quot;Select Module: 1=Alert Center (/alerts - Enqueue), 2=Queue System (/queue - Dequeue/Inspect), 3=Site Zones (/zones), 4=Alert History (/history), 5=Exit&quot;" newline="True"/>
+                <input variable="menuChoice"/>
+                <if expression="menuChoice == 1">
+                    <then>
+                        <output expression="&quot;Register alert (zone, classification) and ENQUEUE node at REAR.&quot;" newline="True"/>
+                        <assign variable="queueSize" expression="queueSize + 1"/>
+                        <output expression="&quot;Enqueued at REAR. Current queue size: &quot; &amp; queueSize" newline="True"/>
+                    </then>
+                    <else>
+                        <if expression="menuChoice == 2">
+                            <then>
+                                <output expression="&quot;Viewing Queue System: Inspect FRONT, REAR, Size (&quot; &amp; queueSize &amp; &quot;) and linked nodes.&quot;" newline="True"/>
+                                <if expression="queueSize &gt; 0">
+                                    <then>
+                                        <output expression="&quot;Process FRONT alert? (1=Yes, 0=No):&quot;" newline="True"/>
+                                        <input variable="processFrontAlert"/>
+                                        <if expression="processFrontAlert">
+                                            <then>
+                                                <output expression="&quot;DEQUEUE from FRONT, advance FRONT pointer, and archive to Alert History (/history).&quot;" newline="True"/>
+                                                <assign variable="queueSize" expression="queueSize - 1"/>
+                                                <output expression="&quot;Remaining queue size: &quot; &amp; queueSize" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <output expression="&quot;Alert remains at FRONT of queue.&quot;" newline="True"/>
+                                            </else>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <output expression="&quot;Queue is currently empty (Size = 0).&quot;" newline="True"/>
+                                    </else>
+                                </if>
+                            </then>
+                            <else>
+                                <if expression="menuChoice == 3">
+                                    <then>
+                                        <output expression="&quot;Viewing Site Zones (/zones) and monitored construction sectors.&quot;" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <if expression="menuChoice == 4">
+                                            <then>
+                                                <output expression="&quot;Viewing Alert History (/history) and processed alert records.&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <if expression="menuChoice == 5">
+                                                    <then>
+                                                        <output expression="&quot;Exiting MILES session.&quot;" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <output expression="&quot;Invalid selection. Choose 1 to 5.&quot;" newline="True"/>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </do>
+        </body>
+    </function>
+</flowgorithm>
